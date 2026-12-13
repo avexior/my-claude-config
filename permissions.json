@@ -1,0 +1,31 @@
+{
+  "allow": [
+    "Bash(git status *)",
+    "Bash(git diff *)",
+    "Bash(git log *)",
+    "Bash(go build *)",
+    "Bash(go vet *)",
+    "Bash(go test *)",
+    "Bash(npm run build)",
+    "Bash(npm run lint)",
+    "Bash(npm test)"
+  ],
+  "ask": [
+    "Bash(git reset --hard *)",
+    "Bash(git clean *)"
+  ],
+  "deny": [
+    "Read(//**/.env)",
+    "Read(//**/.env.local)",
+    "Read(//**/.env.dev)",
+    "Read(//**/.env.development)",
+    "Read(//**/.env.prod)",
+    "Read(//**/.env.production)",
+    "Bash(git push --force *)",
+    "Bash(git push -f *)",
+    "Bash(git push * --force*)",
+    "Bash(git push * -f)",
+    "Bash(git commit * --no-verify*)",
+    "Bash(git commit --no-verify *)"
+  ]
+}
