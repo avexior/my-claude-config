@@ -22,19 +22,19 @@ and `git pull` need no reinstall. The exception is `permissions.json`: it is mer
 ## Use
 
 1. `/init-project`, once per repo: writes `CLAUDE.md` and `docs/agents/`.
-2. `/work <task>` for everything after that. It sizes the task, runs the stages and stops for the plan and the commit.
+2. Then run the skills by hand, depending on the size of the task:
 
 ```
-small    build → finish
-medium   grill-with-docs → build → finish
-large    grill-with-docs → to-spec → to-tickets → build each ticket → finish
+small    implement
+medium   grill-with-docs → implement
+large    grill-with-docs → to-spec → to-tickets → implement each ticket
 ```
 
-Progress is kept in `.scratch/<feature>/`, so `/work` can resume in another session.
+Progress is kept in `.scratch/<feature>/`, so another session can continue.
 
 | Started by me only | Also picked up by Claude |
 |---|---|
-| `work`, `init-project`, `grill-with-docs`, `grill-me`, `to-spec`, `to-tickets`, `implement`, `handoff`, `improve-codebase-architecture` | `commit-code`, `explain`, `tdd`, `grilling`, `domain-modeling`, `codebase-design`, `research`, `wizard`, `writing-for-agents` |
+| `init-project`, `grill-with-docs`, `grill-me`, `to-spec`, `to-tickets`, `implement`, `handoff`, `improve-codebase-architecture`, `tdd` | `local-test`, `commit-code`, `explain`, `grilling`, `domain-modeling`, `codebase-design`, `research`, `wizard`, `writing-for-agents` |
 
 ## Rules for changing this repo
 
@@ -45,5 +45,6 @@ Progress is kept in `.scratch/<feature>/`, so `/work` can resume in another sess
 ## Credits
 
 Most skills come from [mattpocock/skills](https://github.com/mattpocock/skills) ([MIT](skills/LICENSE-mattpocock)), copied 2026-12-03 and changed here:
-`implement` does not commit, and setup moved into `init-project`. `work`, `init-project`, `explain` and `commit-code` are my own;
+`implement` tests with `local-test`, does not commit and closes its ticket, `tdd` runs only on request, `domain-modeling` says where open questions and requirements go, and
+setup moved into `init-project`. `init-project`, `local-test`, `explain` and `commit-code` are my own;
 `init-project` uses upstream templates.

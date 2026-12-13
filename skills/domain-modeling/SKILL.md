@@ -1,6 +1,6 @@
 ---
 name: domain-modeling
-description: Build and sharpen a project's domain model. Use when discussing codebase terminology, writing or editing a GLOSSARY.md, or recording or editing an ADR.
+description: Build and sharpen a project's domain model. Use when discussing codebase terminology, writing or editing a GLOSSARY.md, recording or editing an ADR, or noting open questions and product requirements.
 ---
 
 # Domain Modeling
@@ -72,3 +72,15 @@ Only offer to create an ADR when all three are true:
 3. **The result of a real trade-off**: there were genuine alternatives and you picked one for specific reasons
 
 If any of the three is missing, skip the ADR. Use the format in [ADR-FORMAT.md](./ADR-FORMAT.md).
+
+### Put everything else in its own place
+
+A planning session also produces things that are neither a term nor a decision. Write each one down when it comes up:
+
+- **Open question** (nobody can answer it yet) → `docs/open-questions.md`, one line each: the question, what it blocks, and the ADR or module it concerns. When it is answered, record the answer where it belongs and delete the line.
+- **Product requirement** (what the client or product owner asked for, with no design choice in it) → `docs/requirements.md`, grouped by module, with the source and date.
+- **Progress** (phases, what is done, what is next) → the plan file or the tickets, in one place only.
+
+If the repo already keeps these somewhere else on purpose, follow that. Create each file lazily, like the others.
+
+`docs/adr/README.md` is an index of decisions: one row per ADR and nothing else. If you find questions, requirements or progress in it, tell the user and offer to move them.
